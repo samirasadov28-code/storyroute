@@ -772,6 +772,7 @@ window.supabase={createClient:function(){
 // ── CONSTANTS ──────────────────────────────────────────────────
 const DUBLIN=[53.3438,-6.2546];
 const FREE_LIMIT=20;
+const FREE_COUNTER_PAUSED=true; /* PAUSED 10 Dec 2026 per Samir: free-stories counter paused while play stays unlimited. No plays accrue toward a future paywall. To re-enable: set FREE_COUNTER_PAUSED=false AND restore the PAID_GATE line in canPlay(). */
 const TRAVEL_MODES={walking:{radius:200},driving:{radius:10000},long:{radius:25000}};
 const VOICERSS_KEY='293997f94bec46f386498eb580855415';
 const OVERPASS='https://overpass-api.de/api/interpreter';
@@ -1358,7 +1359,7 @@ function showCookieInfo(){alert('StoryRoute uses Google Analytics to count visit
 function isPro(){return userIsPro||localStorage.getItem('sr_pro')==='true';}
 function todayKey(){return new Date().toDateString();}
 function getCount(){if(localStorage.getItem('sr_day')!==todayKey()){localStorage.setItem('sr_day',todayKey());localStorage.setItem('sr_n','0');}return parseInt(localStorage.getItem('sr_n')||'0');}
-function bumpCount(){localStorage.setItem('sr_n',String(getCount()+1));}
+function bumpCount(){if(FREE_COUNTER_PAUSED)return; /* Counter paused 10 Dec 2026 per Samir - plays do not accrue while play is unlimited. */ localStorage.setItem('sr_n',String(getCount()+1));}
 function canPlay(){return true;/* PAID_GATE: replace with: return isPro()||getCount()<FREE_LIMIT; */}
 function showPaywall(){track('paywall_shown');document.getElementById('paywall').classList.add('visible');}
 function closePaywall(){document.getElementById('paywall').classList.remove('visible');}
