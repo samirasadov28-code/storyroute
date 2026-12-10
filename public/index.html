@@ -335,6 +335,29 @@ textarea.fb-input{height:120px;resize:none;}
 /* PAYWALL / COOKIE / PROX */
 #prox-alert{position:fixed;top:120px;left:16px;right:16px;z-index:998;background:#1a2240;color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;display:none;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.2);}
 #prox-alert.visible{display:flex;}
+#app-notices{position:fixed;top:64px;left:16px;right:16px;z-index:998;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+#app-notices>*{pointer-events:auto;}
+#lm-error{display:none;background:#1a2240;color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,0.2);}
+#lm-error.visible{display:block;}
+#lm-error .lm-btns{display:flex;gap:8px;margin-top:10px;}
+#lm-error button{flex:1;padding:10px 8px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;}
+#lm-retry{background:#f0a500;color:#fff;}
+#lm-dublin{background:rgba(255,255,255,0.16);color:#fff;}
+#loc-fallback{display:none;background:#fff;color:#1a2240;border:1px solid rgba(0,0,0,0.12);border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,0.12);}
+#loc-fallback.visible{display:block;}
+#loc-fallback .loc-row{display:flex;gap:8px;margin-top:10px;}
+#loc-fallback input{flex:1;padding:10px;border:1px solid rgba(0,0,0,0.2);border-radius:10px;font-size:14px;min-width:0;}
+#loc-fallback button{padding:10px 14px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;background:#f0a500;color:#fff;white-space:nowrap;}
+#loc-fallback .loc-msg{font-size:12px;color:#666;margin-top:8px;min-height:14px;}
+#lm-empty{display:none;background:#fff;color:#1a2240;border:1px solid rgba(0,0,0,0.12);border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,0.12);}
+#lm-empty.visible{display:block;}
+#lm-empty .lm-btns{display:flex;gap:8px;margin-top:10px;}
+#lm-empty .lm-btns button{flex:1;padding:10px 8px;border:1px solid rgba(0,0,0,0.15);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;background:#f5f5f5;color:#1a2240;}
+#lm-empty .lm-btns button.primary{background:#f0a500;border-color:#f0a500;color:#fff;}
+#lm-empty .loc-row{display:flex;gap:8px;margin-top:10px;}
+#lm-empty input{flex:1;padding:10px;border:1px solid rgba(0,0,0,0.2);border-radius:10px;font-size:14px;min-width:0;}
+#lm-empty .loc-row button{padding:10px 14px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;background:#f0a500;color:#fff;white-space:nowrap;}
+#lm-empty .loc-msg{font-size:12px;color:#666;margin-top:8px;min-height:14px;}
 #paywall{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9990;display:none;align-items:center;justify-content:center;padding:24px;}
 #paywall.visible{display:flex;}
 .pw-box{background:#fff;border-radius:20px;padding:28px 24px;max-width:340px;width:100%;text-align:center;}
@@ -588,6 +611,11 @@ textarea.fb-input{height:120px;resize:none;}
 </div>
 
 <div id="prox-alert">📍 <span id="prox-text"></span></div>
+<div id="app-notices">
+  <div id="lm-error" role="alert"><div id="lm-error-text">Couldn’t load landmarks. Check your connection and try again.</div><div class="lm-btns"><button id="lm-retry" onclick="retryLandmarks()">↻ Retry</button><button id="lm-dublin" onclick="tryDublinLandmarks()">Try Dublin</button></div></div>
+  <div id="lm-empty" role="alert"><div id="lm-empty-text">No landmarks found here. Try widening the area, searching for a place, or jumping to Dublin.</div><div class="lm-btns"><button class="primary" onclick="widenAreaSearch()">Widen area</button><button onclick="tryDublinLandmarks()">Try Dublin</button></div><div class="loc-row"><input id="lm-empty-search-inp" placeholder="Search a place — e.g. Trinity College" autocomplete="off" onkeydown="if(event.key==='Enter')searchEmptyPlace()"><button onclick="searchEmptyPlace()">Search</button></div><div class="loc-msg" id="lm-empty-search-msg"></div></div>
+  <div id="loc-fallback" role="alert"><div id="loc-fallback-text"><b>Location access denied</b> — showing Dublin as a fallback.</div><div class="loc-row"><input id="loc-search-inp" placeholder="Search a place — e.g. Trinity College" autocomplete="off" onkeydown="if(event.key==='Enter')searchFallbackPlace()"><button onclick="searchFallbackPlace()">Search</button></div><div class="loc-msg" id="loc-search-msg"></div></div>
+</div>
 
 <div id="zoom">
   <button class="zbtn" onclick="map.setZoom(map.getZoom()+1)">+</button>
@@ -800,7 +828,7 @@ const STORY_TYPES=[
 
 // ── TRANSLATIONS ────────────────────────────────────────────────
 const TR={
-  en:{openMap:'Open Map',startListening:'▶ Start Listening',stopListening:'⏹ Stop Listening',explore:'📍 Explore',route:'🗺️ Route',stories:'📖 Stories',walking:'🚶 Walking',shortDrive:'🚗 Short Drive',longDrive:'🛣️ Long Drive',replay:'▶ Replay',share:'↑ Share',stop:'⏹ Stop',skip:'⏭ Skip',hide:'Hide ↓',show:'Show ↑',more:'+ More',listen:'▶ Listen',read:'Read',refreshLandmarks:'Refresh landmarks',favourites:'Favourites',voice:'Voice',speed:'Speed',rotateVoices:'Rotate voices',landmarkTypes:'Landmark types',account:'Account / Pro',sendFeedback:'Send feedback',upgradePro:'Upgrade to Pro',planRoute:'Plan Route & Discover Stories',storiesNearYou:'📖 Stories near you',detectingArea:'Detecting area…',gettingLocation:'Getting location…',findingLocation:'Finding your location…',loadingLandmarks:'Loading landmarks…',searchingLandmarks:'Searching for landmarks…',loadingStories:'Loading stories…',noLandmarks:'No landmarks found here',noRange:'No unvisited landmarks in range',refreshing:'Refreshing…',tourActive:'Tour active',preparing:'⏳ Preparing:',nextUp:'✅ Next:',queuing:'Queuing:',noFavs:'No favourites yet.\nTap ❤️ on a story to save it.',play:'▶ Play',signOut:'Sign out',sendMagicLink:'Send code',magicSent:'Code sent! Check your email.',sending:'Sending…',copied:'Copied!',locationFound:'📍 Location found — refreshing…',proMember:'⭐ Pro member',freePlan:'Free plan',proLocal:'⭐ Pro (local)',notSignedIn:'Not signed in',enterEmail:'Enter a valid email',allOn:'All on',allOff:'All off',apply:'✓ Apply',nearby:'Nearby area',landmark:'landmark',landmarks:'landmarks',accept:'✓ Accept',decline:'✕ Decline',language:'🌐 Language',menu:'Menu',perMonth:'€3.99 / month',perYear:'€29.99 / year',maybeLater:'Maybe later'},
+  en:{openMap:'Open Map',startListening:'▶ Start Listening',stopListening:'⏹ Stop Listening',explore:'📍 Explore',route:'🗺️ Route',stories:'📖 Stories',walking:'🚶 Walking',shortDrive:'🚗 Short Drive',longDrive:'🛣️ Long Drive',replay:'▶ Replay',share:'↑ Share',stop:'⏹ Stop',skip:'⏭ Skip',hide:'Hide ↓',show:'Show ↑',more:'+ More',listen:'▶ Listen',read:'Read',refreshLandmarks:'Refresh landmarks',favourites:'Favourites',voice:'Voice',speed:'Speed',rotateVoices:'Rotate voices',landmarkTypes:'Landmark types',account:'Account / Pro',sendFeedback:'Send feedback',upgradePro:'Upgrade to Pro',planRoute:'Plan Route & Discover Stories',storiesNearYou:'📖 Stories near you',detectingArea:'Detecting area…',gettingLocation:'Getting location…',findingLocation:'Finding your location…',loadingLandmarks:'Loading landmarks…',landmarksLoadFailed:'Couldn\u2019t load landmarks. Check your connection and try again.',retryLandmarks:'\u21bb Retry',tryDublin:'Try Dublin',locationDeniedFallback:'Location access denied \u2014 showing Dublin as a fallback.',searchPlacePlaceholder:'Search a place \u2014 e.g. Trinity College',searchingPlace:'Searching\u2026',placeNotFound:'Place not found \u2014 try another search.',searchPlaceBtn:'Search',storyLoadFailed:'Couldn\u2019t generate a story for this place. Check your connection and try again.',storiesLoadFailed:'Couldn\u2019t generate stories for this area. Check your connection and try again.',retryStories:'\u21bb Retry stories',widenArea:'Widen area',noLandmarksDetail:'No landmarks found here. Try widening the area, searching for a place, or jumping to Dublin.',searchingLandmarks:'Searching for landmarks…',loadingStories:'Loading stories…',noLandmarks:'No landmarks found here',noRange:'No unvisited landmarks in range',refreshing:'Refreshing…',tourActive:'Tour active',preparing:'⏳ Preparing:',nextUp:'✅ Next:',queuing:'Queuing:',noFavs:'No favourites yet.\nTap ❤️ on a story to save it.',play:'▶ Play',signOut:'Sign out',sendMagicLink:'Send code',magicSent:'Code sent! Check your email.',sending:'Sending…',copied:'Copied!',locationFound:'📍 Location found — refreshing…',proMember:'⭐ Pro member',freePlan:'Free plan',proLocal:'⭐ Pro (local)',notSignedIn:'Not signed in',enterEmail:'Enter a valid email',allOn:'All on',allOff:'All off',apply:'✓ Apply',nearby:'Nearby area',landmark:'landmark',landmarks:'landmarks',accept:'✓ Accept',decline:'✕ Decline',language:'🌐 Language',menu:'Menu',perMonth:'€3.99 / month',perYear:'€29.99 / year',maybeLater:'Maybe later'},
   uk:{openMap:'Відкрити карту',startListening:'▶ Слухати',stopListening:'⏹ Зупинити',explore:'📍 Дослідження',route:'🗺️ Маршрут',stories:'📖 Історії',walking:'🚶 Пішки',shortDrive:'🚗 Коротка поїздка',longDrive:'🛣️ Далека поїздка',replay:'▶ Повтор',share:'↑ Поділитись',stop:'⏹ Стоп',skip:'⏭ Пропустити',hide:'Сховати ↓',show:'Показати ↑',more:'+ Більше',listen:'▶ Слухати',read:'Читати',refreshLandmarks:'Оновити пам\'ятки',favourites:'Улюблені',voice:'Голос',speed:'Швидкість',rotateVoices:'Змінювати голоси',landmarkTypes:'Типи пам\'яток',account:'Акаунт / Pro',sendFeedback:'Надіслати відгук',upgradePro:'Оновити до Pro',planRoute:'Маршрут та історії',storiesNearYou:'📖 Історії поруч',detectingArea:'Визначення місця…',gettingLocation:'Визначення місцезнаходження…',findingLocation:'Пошук місцезнаходження…',loadingLandmarks:'Завантаження пам\'яток…',searchingLandmarks:'Пошук пам\'яток…',loadingStories:'Завантаження історій…',noLandmarks:'Пам\'яток не знайдено',noRange:'Немає непосещених пам\'яток поруч',refreshing:'Оновлення…',tourActive:'Тур активний',preparing:'⏳ Підготовка:',nextUp:'✅ Далі:',queuing:'У черзі:',noFavs:'Улюблених немає.\nНатисніть ❤️, щоб зберегти.',play:'▶ Відтворити',signOut:'Вийти',sendMagicLink:'Надіслати код',magicSent:'Код надіслано! Перевірте пошту.',sending:'Надсилання…',copied:'Скопійовано!',locationFound:'📍 Місцезнаходження знайдено — оновлення…',proMember:'⭐ Pro учасник',freePlan:'Безкоштовний план',proLocal:'⭐ Pro (локально)',notSignedIn:'Не увійшли',enterEmail:'Введіть дійсну адресу',allOn:'Всі увімк.',allOff:'Всі вимк.',apply:'✓ Застосувати',nearby:'Поруч',landmark:'пам\'ятка',landmarks:'пам\'яток',accept:'✓ Прийняти',decline:'✕ Відхилити',language:'🌐 Мова',menu:'Меню',perMonth:'€3.99 / місяць',perYear:'€29.99 / рік',maybeLater:'Можливо пізніше'},
   fr:{openMap:'Ouvrir la carte',startListening:'▶ Écouter',stopListening:'⏹ Arrêter',explore:'📍 Explorer',route:'🗺️ Itinéraire',stories:'📖 Histoires',walking:'🚶 À pied',shortDrive:'🚗 Courte route',longDrive:'🛣️ Longue route',replay:'▶ Rejouer',share:'↑ Partager',stop:'⏹ Stop',skip:'⏭ Passer',hide:'Masquer ↓',show:'Afficher ↑',more:'+ Plus',listen:'▶ Écouter',read:'Lire',refreshLandmarks:'Actualiser les sites',favourites:'Favoris',voice:'Voix',speed:'Vitesse',rotateVoices:'Alterner les voix',landmarkTypes:'Types de sites',account:'Compte / Pro',sendFeedback:'Envoyer un avis',upgradePro:'Passer à Pro',planRoute:'Planifier l\'itinéraire',storiesNearYou:'📖 Histoires à proximité',detectingArea:'Détection de la zone…',gettingLocation:'Localisation en cours…',findingLocation:'Recherche de position…',loadingLandmarks:'Chargement des sites…',searchingLandmarks:'Recherche de sites…',loadingStories:'Chargement des histoires…',noLandmarks:'Aucun site trouvé ici',noRange:'Aucun site non visité à proximité',refreshing:'Actualisation…',tourActive:'Tour en cours',preparing:'⏳ Préparation :',nextUp:'✅ Suivant :',queuing:'En file :',noFavs:'Pas encore de favoris.\nAppuyez sur ❤️ pour sauvegarder.',play:'▶ Lire',signOut:'Se déconnecter',sendMagicLink:'Envoyer le code',magicSent:'Code envoyé ! Vérifiez votre email.',sending:'Envoi…',copied:'Copié !',locationFound:'📍 Position trouvée — actualisation…',proMember:'⭐ Membre Pro',freePlan:'Plan gratuit',proLocal:'⭐ Pro (local)',notSignedIn:'Non connecté',enterEmail:'Entrez un email valide',allOn:'Tout activer',allOff:'Tout désactiver',apply:'✓ Appliquer',nearby:'Zone proche',landmark:'site',landmarks:'sites',accept:'✓ Accepter',decline:'✕ Refuser',language:'🌐 Langue',menu:'Menu',perMonth:'€3.99 / mois',perYear:'€29.99 / an',maybeLater:'Plus tard'},
   es:{openMap:'Abrir mapa',startListening:'▶ Escuchar',stopListening:'⏹ Detener',explore:'📍 Explorar',route:'🗺️ Ruta',stories:'📖 Historias',walking:'🚶 A pie',shortDrive:'🚗 Viaje corto',longDrive:'🛣️ Viaje largo',replay:'▶ Repetir',share:'↑ Compartir',stop:'⏹ Parar',skip:'⏭ Saltar',hide:'Ocultar ↓',show:'Mostrar ↑',more:'+ Más',listen:'▶ Escuchar',read:'Leer',refreshLandmarks:'Actualizar lugares',favourites:'Favoritos',voice:'Voz',speed:'Velocidad',rotateVoices:'Rotar voces',landmarkTypes:'Tipos de lugares',account:'Cuenta / Pro',sendFeedback:'Enviar comentario',upgradePro:'Mejorar a Pro',planRoute:'Planificar ruta',storiesNearYou:'📖 Historias cerca de ti',detectingArea:'Detectando área…',gettingLocation:'Obteniendo ubicación…',findingLocation:'Buscando posición…',loadingLandmarks:'Cargando lugares…',searchingLandmarks:'Buscando lugares…',loadingStories:'Cargando historias…',noLandmarks:'No se encontraron lugares aquí',noRange:'No hay lugares no visitados cerca',refreshing:'Actualizando…',tourActive:'Tour activo',preparing:'⏳ Preparando:',nextUp:'✅ Siguiente:',queuing:'En cola:',noFavs:'Aún sin favoritos.\nToca ❤️ para guardar.',play:'▶ Reproducir',signOut:'Cerrar sesión',sendMagicLink:'Enviar código',magicSent:'¡Código enviado! Revisa tu email.',sending:'Enviando…',copied:'¡Copiado!',locationFound:'📍 Ubicación encontrada — actualizando…',proMember:'⭐ Miembro Pro',freePlan:'Plan gratuito',proLocal:'⭐ Pro (local)',notSignedIn:'No conectado',enterEmail:'Introduce un email válido',allOn:'Activar todo',allOff:'Desactivar todo',apply:'✓ Aplicar',nearby:'Zona cercana',landmark:'lugar',landmarks:'lugares',accept:'✓ Aceptar',decline:'✕ Rechazar',language:'🌐 Idioma',menu:'Menú',perMonth:'€3.99 / mes',perYear:'€29.99 / año',maybeLater:'Quizás después'},
@@ -826,6 +854,9 @@ var userPos=null,tourOn=false,speaking=false;
 var curStory=null,nxtStory=null,prefetchId=null;
 var useCurrentLocFrom=false,routeCoords=[];
 var landmarkCount=0,favourites=[],proxTimer=null;
+var landmarkAttempts={},landmarkLastFailed=null,landmarkLoadStarted=false,locationDenied=false;
+var storiesPrewarmedFor=null,storiesLoadingFor=null,storyGenFailures=0;
+var landmarkLastEmpty=null,landmarkRadiusBoost=1;
 var travelMode='walking',PROXIMITY_RADIUS=200,routeSkipped=new Set();
 var voicePool=[],newWorker=null,currentAudio=null;
 var longStories=[],currentLongStoryIdx=-1,longSpeaking=false;
@@ -990,19 +1021,25 @@ function streamDeviceTTS(onDone){
 }
 
 // ── OPEN MAP ────────────────────────────────────────────────────
+function ensureMap(){
+  if(map)return;
+  map=L.map('map',{zoomControl:false,attributionControl:false}).setView(DUBLIN,15);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(map);
+  map.on('click',function(){document.getElementById('story').style.display='none';updateFabPos();});
+  map.on('moveend',function(){
+    if(progMove)return;
+    clearTimeout(map._mvd);
+    map._mvd=setTimeout(fetchVisibleBounds,1500);
+  });
+}
+function startLandmarkLoad(){
+  if(landmarkLoadStarted)return;landmarkLoadStarted=true;
+  ensureMap();getGPS();
+}
 function openMap(){
   document.getElementById('splash').style.display='none';
   try{var u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u);speechSynthesis.cancel();}catch(e){}
-  if(!map){
-    map=L.map('map',{zoomControl:false,attributionControl:false}).setView(DUBLIN,15);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(map);
-    map.on('click',function(){document.getElementById('story').style.display='none';updateFabPos();});
-    map.on('moveend',function(){
-      if(progMove)return;
-      clearTimeout(map._mvd);
-      map._mvd=setTimeout(fetchVisibleBounds,1500);
-    });
-  }
+  ensureMap();
   track('app_open');
   updateLangBtn();applyTranslations();
   loadFavs();loadVoices();updateMenuLabels();updateMenuUser();initSupabase();
@@ -1016,7 +1053,7 @@ function openMap(){
     localStorage.setItem('sr_wiki_era','1');
   }
   setTimeout(showOb1,700);
-  getGPS();
+  startLandmarkLoad();
 }
 
 // ── SUPABASE ────────────────────────────────────────────────────
@@ -1304,6 +1341,9 @@ function applyTranslations(){
     var map2={'🔄':T('refreshLandmarks'),'❤️':T('favourites'),'🎙️':T('voice'),'⚡':T('speed'),'🏷️':T('landmarkTypes'),'👤':T('account'),'💬':T('sendFeedback'),'⭐':T('upgradePro')};
     if(map2[ic])mi.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim())n.textContent=map2[ic];});
   });
+  set('lm-error-text',T('landmarksLoadFailed'));set('lm-retry',T('retryLandmarks'));set('lm-dublin',T('tryDublin'));
+  set('loc-fallback-text',T('locationDeniedFallback'));setAttr('loc-search-inp','placeholder',T('searchPlacePlaceholder'));
+  set('lm-empty-text',T('noLandmarksDetail'));setAttr('lm-empty-search-inp','placeholder',T('searchPlacePlaceholder'));
   var ca=el('cookie-accept');if(ca)ca.textContent=T('accept');
   var cd=el('cookie-decline');if(cd)cd.textContent=T('decline');
   var lh=d.querySelector('#lang-panel .sp-header h2');if(lh)lh.textContent=T('language');
@@ -1361,8 +1401,8 @@ function showToast(msg,dur){
 // ── GPS ─────────────────────────────────────────────────────────
 function getGPS(){
   setStatus(T('gettingLocation'));
-  if(!navigator.geolocation){startAt(DUBLIN[0],DUBLIN[1],true);return;}
-  navigator.geolocation.getCurrentPosition(p=>startAt(p.coords.latitude,p.coords.longitude,false),()=>startAt(DUBLIN[0],DUBLIN[1],true),{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  if(!navigator.geolocation){locationDenied=false;startAt(DUBLIN[0],DUBLIN[1],true);return;}
+  navigator.geolocation.getCurrentPosition(p=>startAt(p.coords.latitude,p.coords.longitude,false),function(err){locationDenied=!!(err&&err.code===1);startAt(DUBLIN[0],DUBLIN[1],true);},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
 function startAt(lat,lng,isFallback){
   userPos={lat,lng};hasRealGPS=!isFallback;
@@ -1390,6 +1430,7 @@ function startAt(lat,lng,isFallback){
     },null,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
   }
   setStatus(isFallback?T('findingLocation'):T('loadingLandmarks'));
+  if(isFallback&&locationDenied)showLocationFallback();
   fetchVisibleBounds();
 }
 
@@ -1780,7 +1821,7 @@ function fetchArea(lat,lng){
   reverseGeocodePromise(lat,lng).then(function(loc){
     // Radius scales with travel mode so driving/long-distance users see a wider net.
     // Walking still picks up significantly more than before (1500→2500m).
-    var r=travelMode==='walking'?2500:(travelMode==='driving'?8000:20000);
+    var r=(travelMode==='walking'?2500:(travelMode==='driving'?8000:20000))*landmarkRadiusBoost;
     var HIST='castle|fort|monument|memorial|ruins|archaeological_site|battlefield|city_gate|gate|tower|manor|wayside_cross|wayside_shrine|milestone|boundary_stone|citywalls|aqueduct|monastery';
     var TOURISM='attraction|museum|gallery|artwork|viewpoint|memorial|ruins|castle|monument|theme_park|zoo|aquarium';
     var AMENITY='pub|bar|place_of_worship|cinema|theatre|library|marketplace|townhall|courthouse|embassy|arts_centre|fountain|clock|university';
@@ -1878,7 +1919,7 @@ function fetchArea(lat,lng){
           arr[hitIdx]=betterOf(arr[hitIdx],cand);
         });
 
-        if(!arr.length){fetched.delete(key);setStatus(T('noLandmarks'));return;}
+        if(!arr.length){fetched.delete(key);landmarkAttempts[key]=0;hideLandmarkError();setStatus(T('noLandmarks'));showLandmarkEmpty(lat,lng);return;}
 
         // 3) Rank: Wikipedia-linked first, then by type importance, then by distance.
         var typePriority={castle:0,abbey:0,monument:1,church:1,bridge:1,museum:1,tower:1,harbour:1,railway:2,pub:2,cinema:2,market:2,park:3,garden:3,nature:3,beach:3,hill:3,gate:3,hall:3,estate:3,school:3,other:5};
@@ -1892,9 +1933,20 @@ function fetchArea(lat,lng){
         // Keep up to 30 landmarks per tile so the user sees "more landmarks around me".
         arr=arr.slice(0,30).map(function(x){delete x._d;delete x._hasWiki;delete x._el;return x;});
         saveLM(lat,lng,arr);
+        landmarkAttempts[key]=0;landmarkRadiusBoost=1;hideLandmarkError();hideLandmarkEmpty();
         preloadAndPlace(arr,loc.city,loc.country,loc.area);
       })
-      .catch(function(err){setStatus(T('loadingLandmarks'));console.error('Overpass:',err);setTimeout(()=>{fetched.delete(key);fetchArea(lat,lng);},5000);});
+      .catch(function(err){
+        console.error('Overpass:',err);
+        landmarkAttempts[key]=(landmarkAttempts[key]||0)+1;
+        if(landmarkAttempts[key]<3){
+          setStatus(T('loadingLandmarks')+' ('+landmarkAttempts[key]+'/3)');
+          setTimeout(()=>{fetched.delete(key);fetchArea(lat,lng);},5000);
+        }else{
+          fetched.delete(key);
+          showLandmarkError(lat,lng);
+        }
+      });
   });
 }
 function fetchNeighbourhoods(lat,lng){
@@ -2115,6 +2167,77 @@ function afterFetch(){
     else setStatus(n+' '+T(n!==1?'landmarks':'landmark'));
   }else setStatus(n+' '+T(n!==1?'landmarks':'landmark'));
   if(tourOn&&!speaking)playNearest();
+  prewarmStories();
+}
+// ── LANDMARK LOAD ERROR (issue 1) ────────────────────────────────────
+// Landmark lookup used to retry every 5 seconds forever. Now it stops after
+// 3 failed attempts and shows Retry / Try Dublin instead of spinning.
+function showLandmarkError(lat,lng){
+  hideLandmarkEmpty();
+  landmarkLastFailed={lat:lat,lng:lng};
+  setStatus(T('landmarksLoadFailed'));
+  var el=document.getElementById('lm-error');if(el)el.classList.add('visible');
+}
+function hideLandmarkError(){var el=document.getElementById('lm-error');if(el)el.classList.remove('visible');}
+// ── NO LANDMARKS NEARBY (issue 5) ──────────────────────────────────────
+// "No landmarks found here" used to be a dead end in the status line.
+// Now it offers a way forward: widen the search area, search for a place,
+// or jump to Dublin. Only shown when the map has no landmarks at all, so
+// an empty neighbouring tile does not pop it up while touring.
+function showLandmarkEmpty(lat,lng){
+  if(Object.keys(markers).length)return;
+  landmarkLastEmpty={lat:lat,lng:lng};
+  var el=document.getElementById('lm-empty');if(el)el.classList.add('visible');
+}
+function hideLandmarkEmpty(){var el=document.getElementById('lm-empty');if(el)el.classList.remove('visible');}
+function widenAreaSearch(){
+  if(!landmarkLastEmpty)return;
+  landmarkRadiusBoost=3;hideLandmarkEmpty();
+  var k=landmarkLastEmpty.lat.toFixed(2)+'_'+landmarkLastEmpty.lng.toFixed(2);
+  fetched.delete(k);setStatus(T('loadingLandmarks'));fetchArea(landmarkLastEmpty.lat,landmarkLastEmpty.lng);
+}
+function searchEmptyPlace(){
+  var inp=document.getElementById('lm-empty-search-inp');
+  var msg=document.getElementById('lm-empty-search-msg');
+  var q=inp?inp.value.trim():'';
+  if(!q||!map)return;
+  if(msg)msg.textContent=T('searchingPlace');
+  geocode(q).then(function(place){
+    if(!place){if(msg)msg.textContent=T('placeNotFound');return;}
+    hideLandmarkEmpty();if(msg)msg.textContent='';
+    progMove=true;map.setView([place.lat,place.lng],15);setTimeout(()=>{progMove=false;},150);
+    setStatus(T('loadingLandmarks'));fetchArea(place.lat,place.lng);
+  });
+}
+function retryLandmarks(){
+  if(!landmarkLastFailed)return;
+  var k=landmarkLastFailed.lat.toFixed(2)+'_'+landmarkLastFailed.lng.toFixed(2);
+  landmarkAttempts[k]=0;hideLandmarkError();fetched.delete(k);
+  setStatus(T('loadingLandmarks'));fetchArea(landmarkLastFailed.lat,landmarkLastFailed.lng);
+}
+function tryDublinLandmarks(){
+  hideLandmarkError();hideLocationFallback();hideLandmarkEmpty();landmarkRadiusBoost=1;
+  if(!map)return;
+  progMove=true;map.setView(DUBLIN,15);setTimeout(()=>{progMove=false;},150);
+  setStatus(T('loadingLandmarks'));fetchArea(DUBLIN[0],DUBLIN[1]);
+}
+// ── LOCATION-DENIED FALLBACK (issue 2) ─────────────────────────────────
+// Location used to fall back to Dublin silently. Now the user is told, and
+// can search for a place instead of accepting Dublin.
+function showLocationFallback(){var el=document.getElementById('loc-fallback');if(el)el.classList.add('visible');}
+function hideLocationFallback(){var el=document.getElementById('loc-fallback');if(el)el.classList.remove('visible');}
+function searchFallbackPlace(){
+  var inp=document.getElementById('loc-search-inp');
+  var msg=document.getElementById('loc-search-msg');
+  var q=inp?inp.value.trim():'';
+  if(!q||!map)return;
+  if(msg)msg.textContent=T('searchingPlace');
+  geocode(q).then(function(place){
+    if(!place){if(msg)msg.textContent=T('placeNotFound');return;}
+    hideLocationFallback();if(msg)msg.textContent='';
+    progMove=true;map.setView([place.lat,place.lng],15);setTimeout(()=>{progMove=false;},150);
+    setStatus(T('loadingLandmarks'));fetchArea(place.lat,place.lng);
+  });
 }
 function refreshLandmarks(){
   fetched.clear();fetchedNb.clear();currentCityName='';currentCountry='';
@@ -2122,7 +2245,7 @@ function refreshLandmarks(){
   Object.values(markers).forEach(m=>map.removeLayer(m));
   markers={};visited.clear();nxtStory=null;prefetchId=null;
   document.getElementById('next-info').textContent='';document.getElementById('skip-btn').disabled=true;
-  setStatus(T('refreshing'));fetchVisibleBounds();
+  hideLandmarkError();hideLandmarkEmpty();landmarkRadiusBoost=1;setStatus(T('refreshing'));fetchVisibleBounds();
 }
 function setTravelMode(m){travelMode=m;PROXIMITY_RADIUS=TRAVEL_MODES[m].radius;document.querySelectorAll('.tm-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tm-'+m).classList.add('active');track('travel_mode',{mode:m});}
 function checkProxAlert(){
@@ -2269,14 +2392,18 @@ function playLandmark(p){
       if(!speaking)return;
       try{speechSynthesis.cancel();}catch(e){}
       track('story_stream_fallback',{reason:err&&err.message||'unknown'});
-      getStoryWithRetry(p).then(txt=>{if(txt)saveStory(p.id,txt);finishPlay(p,txt||('You are standing at '+p.title+'.'));})
-        .catch(()=>{speaking=false;if(tourOn)setTimeout(playNearest,3000);});
+      getStoryWithRetry(p).then(txt=>{
+        if(txt){saveStory(p.id,txt);finishPlay(p,txt);}
+        else{visited.delete(p.id);speaking=false;showStoryLoadError(p);}
+      }).catch(()=>{visited.delete(p.id);speaking=false;showStoryLoadError(p);if(tourOn)setTimeout(playNearest,3000);});
     });
     return;
   }
 
-  getStoryWithRetry(p).then(txt=>{if(txt)saveStory(p.id,txt);finishPlay(p,txt||('You are standing at '+p.title+'.'));})
-    .catch(()=>{speaking=false;if(tourOn)setTimeout(playNearest,3000);});
+  getStoryWithRetry(p).then(txt=>{
+    if(txt){saveStory(p.id,txt);finishPlay(p,txt);}
+    else{visited.delete(p.id);speaking=false;showStoryLoadError(p);}
+  }).catch(()=>{visited.delete(p.id);speaking=false;showStoryLoadError(p);if(tourOn)setTimeout(playNearest,3000);});
 }
 function finishPlay(p,txt){
   if(!speaking)return;
@@ -2321,8 +2448,11 @@ function playLandmarkOnDemand(p){
   var cached=loadStory(p.id);
   if(cached){curStory=Object.assign({},p,{text:cached});showStory(p.title,cached,p.type);tts(cached,onDone);return;}
   getStoryWithRetry(p)
-    .then(txt=>{var t=txt||('You are standing at '+p.title+'.');if(txt)saveStory(p.id,txt);curStory=Object.assign({},p,{text:t});showStory(p.title,t,p.type);tts(t,onDone);})
-    .catch(()=>{speaking=false;onDone();});
+    .then(txt=>{
+      if(txt){saveStory(p.id,txt);curStory=Object.assign({},p,{text:txt});showStory(p.title,txt,p.type);tts(txt,onDone);}
+      else{visited.delete(p.id);showStoryLoadError(p);speaking=false;onDone();}
+    })
+    .catch(()=>{visited.delete(p.id);showStoryLoadError(p);speaking=false;onDone();});
 }
 function stopCurrentStory(){
   cancelAudio();speaking=false;nxtStory=null;prefetchId=null;document.getElementById('skip-btn').disabled=true;document.getElementById('next-info').textContent='';
@@ -2338,6 +2468,19 @@ function skipStory(){
   setTimeout(()=>playLandmark(s),300);
 }
 
+// ── STORIES PRE-WARM (issue 3) ───────────────────────────────────────
+// The Stories tab used to start empty and only load when tapped. Now, after
+// the first successful landmark load for an area, stories for that area are
+// generated in the background, so the tab is already filled when opened.
+// Guarded per area: moving to a new area pre-warms that area once.
+function prewarmStories(){
+  if(!userPos)return;
+  var area=currentAreaName||'this area';
+  if(storiesPrewarmedFor===area)return;
+  storiesPrewarmedFor=area;
+  document.getElementById('stories-area-name').textContent=area+(currentCityName?', '+currentCityName:'');
+  loadStoriesForArea(true);
+}
 // ── STORIES MODE ────────────────────────────────────────────────
 function openStoriesMode(){
   if(!userPos){showToast('Waiting for location…');return;}
@@ -2348,26 +2491,48 @@ function openStoriesMode(){
       var country=r.address?(r.address.country||r.address.country_code||''):'';
       currentAreaName=nb;currentCityName=city;currentCountry=country;
       document.getElementById('stories-area-name').textContent=nb+(city?', '+city:'');
-      loadStoriesForArea();
-    }).catch(()=>{document.getElementById('stories-area-name').textContent=T('nearby');loadStoriesForArea();});
+      loadStoriesForArea(false);
+    }).catch(()=>{document.getElementById('stories-area-name').textContent=T('nearby');loadStoriesForArea(false);});
 }
-function loadStoriesForArea(){
+function loadStoriesForArea(isPrewarm){
   var areaKey=currentAreaName.replace(/\W+/g,'_');
+  storyGenFailures=0;
+  // A pre-warm already generating stories for this area must not be started
+  // again when the user taps Stories - just show what is ready so far.
+  if(storiesLoadingFor===currentAreaName){renderStoriesPanel();return;}
   var cached=STORY_TYPES.map(st=>{var t=loadLongStory(areaKey+'_'+st.type);return t?Object.assign({},st,{text:t,area:currentAreaName}):null;});
   if(cached.filter(Boolean).length===STORY_TYPES.length){longStories=cached;renderStoriesPanel();document.getElementById('gen-story-btn').disabled=false;return;}
+  storiesLoadingFor=currentAreaName;
   document.getElementById('stories-list').innerHTML='<div class="story-generating"><span class="spin">🌀</span>Generating stories for '+currentAreaName+'…</div>';
   document.getElementById('gen-story-btn').disabled=true;
   longStories=[];var idx=0;
   function nextStory(){
-    if(idx>=STORY_TYPES.length){document.getElementById('gen-story-btn').disabled=false;track('stories_mode_open',{area:currentAreaName});return;}
+    if(idx>=STORY_TYPES.length){
+      document.getElementById('gen-story-btn').disabled=false;storiesLoadingFor=null;
+      // If every generation failed, the "Generating stories…" placeholder
+      // used to stay on screen forever. Show a Retry instead.
+      if(!longStories.length)showStoriesLoadError();
+      if(!isPrewarm)track('stories_mode_open',{area:currentAreaName});
+      return;
+    }
     var st=STORY_TYPES[idx++];var c=cached[idx-1];
     if(c){longStories.push(c);renderStoriesPanel();nextStory();return;}
     callAI(st.prompt(currentAreaName,currentCityName,_lang.name)).then(txt=>{
       saveLongStory(areaKey+'_'+st.type,txt);longStories.push(Object.assign({},st,{text:txt,area:currentAreaName}));renderStoriesPanel();nextStory();
-    }).catch(()=>{nextStory();});
+    }).catch(()=>{storyGenFailures++;nextStory();});
   }
   nextStory();
 }
+// ── STORY GENERATION FAILURE (issue 4) ───────────────────────────────
+// Story generation used to fail silently: the Stories tab kept showing
+// "Generating stories…" forever, and a failed landmark story was replaced
+// with a silent stub. Now both show a real failure and a way to retry.
+function showStoriesLoadError(){
+  var el=document.getElementById('stories-list');if(!el)return;
+  el.innerHTML='<div class="story-generating">'+T('storiesLoadFailed')+'<br><br><button onclick="retryStoriesGeneration()" style="padding:10px 18px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:#f0a500;color:#fff;">'+T('retryStories')+'</button></div>';
+}
+function retryStoriesGeneration(){loadStoriesForArea(false);}
+function showStoryLoadError(p){showStory(p.title,T('storyLoadFailed'),p.type);}
 function generateMoreStories(){
   var btn=document.getElementById('gen-story-btn');btn.disabled=true;btn.textContent='…';
   var st=STORY_TYPES[Math.floor(Math.random()*STORY_TYPES.length)];
@@ -2753,6 +2918,10 @@ function sendChatMsg(){
     var i=document.getElementById('chat-inp');if(i)i.focus();
   });
 }
+// Start loading landmarks underneath the splash, so the first screen is not
+// blank when the user taps Open Map. openMap() reuses the map/GPS already
+// started here and does not request location a second time.
+try{startLandmarkLoad();}catch(e){console.error('Preload:',e);}
 </script>
 </body>
 </html>
