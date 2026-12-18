@@ -2671,17 +2671,20 @@ function startRouteTour(){
   startTour();
 }
 function planRoute(){
-  var to=document.getElementById('to-inp').value.trim();if(!to)return;
+  var fromInp=document.getElementById('from-inp'),toInp=document.getElementById('to-inp');
+  var from=fromInp.value.trim(),to=toInp.value.trim();
+  if(!useCurrentLocFrom&&!from){showToast('Enter where you are starting from');setStatus('Enter a start place');fromInp.focus();return;}
+  if(!to){showToast('Enter where you want to go');setStatus('Enter a destination');toInp.focus();return;}
   var btn=document.querySelector('.r-btn');btn.disabled=true;setStatus('Planning…');
-  var getA=useCurrentLocFrom&&userPos?Promise.resolve({lat:userPos.lat,lng:userPos.lng}):(_acResolved.from?Promise.resolve(_acResolved.from):geocode(document.getElementById('from-inp').value.trim()));
+  var getA=useCurrentLocFrom&&userPos?Promise.resolve({lat:userPos.lat,lng:userPos.lng}):(_acResolved.from?Promise.resolve(_acResolved.from):geocode(from));
   var getB=_acResolved.to?Promise.resolve(_acResolved.to):geocode(to);
   Promise.all([getA,getB]).then(function(res){
-    var A=res[0],B=res[1];if(!A||!B){btn.disabled=false;alert('Could not find locations.');return;}
+    var A=res[0],B=res[1];if(!A||!B){btn.disabled=false;showToast('Could not find one of those places - try another search');setStatus('Place not found');return false;}
     var profile=travelMode==='walking'?'foot':'driving';
     return fetch('https://router.project-osrm.org/route/v1/'+profile+'/'+A.lng+','+A.lat+';'+B.lng+','+B.lat+'?overview=full&geometries=geojson')
       .then(r=>r.json()).then(function(rd){
         var coords=rd&&rd.routes&&rd.routes[0]?rd.routes[0].geometry.coordinates:null;
-        if(!coords){btn.disabled=false;alert('No route found.');return;}
+        if(!coords){btn.disabled=false;showToast('No route found between those places');setStatus('No route found');return false;}
         if(map.routeLine)map.removeLayer(map.routeLine);
         routeCoords=coords.map(c=>[c[1],c[0]]);
         map.routeLine=L.polyline(routeCoords,{color:'#f0a500',weight:5,opacity:0.85}).addTo(map);
@@ -2692,7 +2695,7 @@ function planRoute(){
         var pts=sampleRouteEvery(interval);
         return pts.reduce((ch,pt)=>ch.then(()=>fetchArea(pt[0],pt[1])),Promise.resolve());
       });
-  }).then(()=>{btn.disabled=false;showRouteSummary();}).catch(()=>{btn.disabled=false;setStatus('Route error');});
+  }).then(function(ok){btn.disabled=false;if(ok===false)return;setStatus('Route ready');showRouteSummary();}).catch(()=>{btn.disabled=false;showToast('Route planning failed - check your connection and try again');setStatus('Route error');});
 }
 
 // ── SERVICE WORKER ──────────────────────────────────────────────
