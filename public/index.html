@@ -483,14 +483,14 @@ textarea.fb-input{height:120px;resize:none;}
   <div id="header-right">
     <span id="voice-badge"></span>
     <div id="status">Starting…</div>
-    <button id="menu-btn" onclick="openMenu()">☰</button>
+    <button id="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
   </div>
 </div>
 
 <!-- MENU -->
 <div id="menu-overlay" onclick="closeAllPanels()"></div>
 <div id="menu-panel">
-  <div id="menu-top"><h2>Menu</h2><button id="menu-close-btn" onclick="closeMenu()">✕</button></div>
+  <div id="menu-top"><h2>Menu</h2><button id="menu-close-btn" onclick="closeMenu()" aria-label="Close menu">✕</button></div>
   <div id="menu-user">
     <div id="menu-user-email">Not signed in</div>
     <div id="menu-user-status">Free plan</div>
@@ -513,19 +513,19 @@ textarea.fb-input{height:120px;resize:none;}
 
 <!-- VOICE PANEL -->
 <div class="slide-panel" id="voice-panel">
-  <div class="sp-header"><h2>🎙️ Voice</h2><button class="sp-close" onclick="closePanel('voice')">✕</button></div>
+  <div class="sp-header"><h2>🎙️ Voice</h2><button class="sp-close" onclick="closePanel('voice')" aria-label="Close voice panel">✕</button></div>
   <div class="sp-body" id="voice-list"></div>
 </div>
 
 <!-- SPEED PANEL -->
 <div class="slide-panel" id="speed-panel">
-  <div class="sp-header"><h2>⚡ Speed</h2><button class="sp-close" onclick="closePanel('speed')">✕</button></div>
+  <div class="sp-header"><h2>⚡ Speed</h2><button class="sp-close" onclick="closePanel('speed')" aria-label="Close speed panel">✕</button></div>
   <div class="sp-body" id="speed-list"></div>
 </div>
 
 <!-- FILTER PANEL -->
 <div class="slide-panel" id="filter-panel">
-  <div class="sp-header"><h2>🏷️ Landmark types</h2><button class="sp-close" onclick="closePanel('filter')">✕</button></div>
+  <div class="sp-header"><h2>🏷️ Landmark types</h2><button class="sp-close" onclick="closePanel('filter')" aria-label="Close landmark types panel">✕</button></div>
   <div class="sp-body">
     <div class="filter-actions">
       <button onclick="selectAllTypes()">All on</button>
@@ -538,13 +538,13 @@ textarea.fb-input{height:120px;resize:none;}
 
 <!-- ACCOUNT PANEL -->
 <div class="slide-panel" id="auth-panel">
-  <div class="sp-header"><h2>👤 Account</h2><button class="sp-close" onclick="closePanel('auth')">✕</button></div>
+  <div class="sp-header"><h2>👤 Account</h2><button class="sp-close" onclick="closePanel('auth')" aria-label="Close account panel">✕</button></div>
   <div class="sp-body" id="auth-body"></div>
 </div>
 
 <!-- FEEDBACK PANEL -->
 <div class="slide-panel" id="feedback-panel">
-  <div class="sp-header"><h2>💬 Feedback</h2><button class="sp-close" onclick="closePanel('feedback')">✕</button></div>
+  <div class="sp-header"><h2>💬 Feedback</h2><button class="sp-close" onclick="closePanel('feedback')" aria-label="Close feedback panel">✕</button></div>
   <div class="sp-body">
     <p style="font-size:13px;color:#888;line-height:1.6;margin-bottom:12px;">Tell us what you think — bugs, ideas, or anything else.</p>
     <input class="fb-input" id="fb-name" placeholder="Your name (optional)">
@@ -576,7 +576,7 @@ textarea.fb-input{height:120px;resize:none;}
         oninput="routeAcInput('from',this)" onblur="routeAcBlur('from')" onkeydown="routeAcKey(event,'from')"/>
       <div class="r-ac-list" id="from-ac-list"></div>
     </div>
-    <button class="loc-btn" id="from-loc-btn" onclick="toggleFromLoc()">📍</button>
+    <button class="loc-btn" id="from-loc-btn" onclick="toggleFromLoc()" aria-label="Use my current location as the route start" aria-pressed="false">📍</button>
   </div>
   <div class="r-row">
     <div class="r-ac-wrap">
@@ -618,13 +618,13 @@ textarea.fb-input{height:120px;resize:none;}
 </div>
 
 <div id="zoom">
-  <button class="zbtn" onclick="map.setZoom(map.getZoom()+1)">+</button>
-  <button class="zbtn" onclick="map.setZoom(map.getZoom()-1)">−</button>
+  <button class="zbtn" onclick="map.setZoom(map.getZoom()+1)" aria-label="Zoom in">+</button>
+  <button class="zbtn" onclick="map.setZoom(map.getZoom()-1)" aria-label="Zoom out">−</button>
 </div>
 
 <!-- LANGUAGE PANEL -->
 <div id="lang-panel">
-  <div class="sp-header"><h2>🌐 Language</h2><button class="sp-close" onclick="closeLangPanel()">✕</button></div>
+  <div class="sp-header"><h2>🌐 Language</h2><button class="sp-close" onclick="closeLangPanel()" aria-label="Close language panel">✕</button></div>
   <div class="sp-body" id="lang-list"></div>
 </div>
 
@@ -634,7 +634,7 @@ textarea.fb-input{height:120px;resize:none;}
     <div style="display:flex;align-items:center;"><div id="story-name"></div><span id="story-type-badge"></span><button id="mute-type-btn" onclick="muteCurrentType()" title="Mute all of this type for this session">🔇 mute</button></div>
     <div id="story-header-right">
       <button id="unhide-btn" onclick="showStoryBody()">Show ↑</button>
-      <button id="fav-btn" onclick="toggleFavourite()">🤍</button>
+      <button id="fav-btn" onclick="toggleFavourite()" aria-label="Save story to favourites" aria-pressed="false">🤍</button>
     </div>
   </div>
   <div id="story-body">
@@ -663,7 +663,7 @@ textarea.fb-input{height:120px;resize:none;}
 
 <!-- FAVOURITES -->
 <div id="fav-panel">
-  <div id="fav-panel-header"><h2>❤️ Favourites</h2><button id="fav-close" onclick="closeFavPanel()">✕</button></div>
+  <div id="fav-panel-header"><h2>❤️ Favourites</h2><button id="fav-close" onclick="closeFavPanel()" aria-label="Close favourites">✕</button></div>
   <div id="fav-list"></div>
 </div>
 
@@ -722,13 +722,13 @@ textarea.fb-input{height:120px;resize:none;}
       <div id="chat-hd-title">🤖 Ask StoryRoute</div>
       <div id="chat-hd-sub">Powered by Groq</div>
     </div>
-    <button id="chat-close-btn" onclick="toggleChat()">✕</button>
+    <button id="chat-close-btn" onclick="toggleChat()" aria-label="Close chat">✕</button>
   </div>
   <div id="chat-msgs"></div>
   <div id="chat-bar">
-    <input id="chat-inp" placeholder="Ask about this place…" autocomplete="off" maxlength="500"
+    <input id="chat-inp" aria-label="Ask about this place" placeholder="Ask about this place…" autocomplete="off" maxlength="500"
       onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMsg();}"/>
-    <button id="chat-send-btn" onclick="sendChatMsg()">↑</button>
+    <button id="chat-send-btn" onclick="sendChatMsg()" aria-label="Send message">↑</button>
   </div>
 </div>
 
@@ -1396,6 +1396,7 @@ function cancelSubscription(){
 function showToast(msg,dur){
   var t=document.createElement('div');
   t.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#1a2240;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;z-index:99999;white-space:nowrap;pointer-events:none;';
+  t.setAttribute('role','status');t.setAttribute('aria-live','polite');
   t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),dur||3000);
 }
 
@@ -1643,17 +1644,22 @@ function loadLongStory(k){try{return localStorage.getItem('sr_ls_'+k)||null;}cat
 function loadFavs(){try{favourites=JSON.parse(localStorage.getItem('sr_favs')||'[]');}catch(e){favourites=[];}}
 function saveFavs(){try{localStorage.setItem('sr_favs',JSON.stringify(favourites));}catch(e){}}
 function isFaved(id){return favourites.some(f=>f.id===id);}
+function syncFavBtn(faved){
+  var btn=document.getElementById('fav-btn');if(!btn)return;
+  btn.textContent=faved?'❤️':'🤍';
+  btn.setAttribute('aria-pressed',faved?'true':'false');
+  btn.setAttribute('aria-label',faved?'Remove story from favourites':'Save story to favourites');
+}
 function toggleFavourite(){
   if(!curStory)return;
-  var btn=document.getElementById('fav-btn');
-  if(isFaved(curStory.id)){favourites=favourites.filter(f=>f.id!==curStory.id);btn.textContent='🤍';}
-  else{favourites.push({id:curStory.id,title:curStory.title,text:curStory.text});btn.textContent='❤️';track('story_fav',{title:curStory.title});}
+  if(isFaved(curStory.id)){favourites=favourites.filter(f=>f.id!==curStory.id);syncFavBtn(false);}
+  else{favourites.push({id:curStory.id,title:curStory.title,text:curStory.text});syncFavBtn(true);track('story_fav',{title:curStory.title});}
   saveFavs();
 }
 function renderFavs(){
   var el=document.getElementById('fav-list');
   if(!favourites.length){el.innerHTML='<div style="text-align:center;color:#bbb;font-size:13px;padding:40px 20px;">'+T('noFavs').replace('\n','<br>')+'</div>';return;}
-  el.innerHTML=favourites.map((f,i)=>'<div class="fav-item"><div class="fav-title">'+f.title+'</div><div class="fav-text">'+f.text+'</div><div class="fav-actions"><button class="fav-play" onclick="playFav('+i+')">'+T('play')+'</button><button class="fav-del" onclick="delFav('+i+')">🗑</button></div></div>').join('');
+  el.innerHTML=favourites.map((f,i)=>'<div class="fav-item"><div class="fav-title">'+f.title+'</div><div class="fav-text">'+f.text+'</div><div class="fav-actions"><button class="fav-play" onclick="playFav('+i+')">'+T('play')+'</button><button class="fav-del" onclick="delFav('+i+')" aria-label="Remove favourite">🗑</button></div></div>').join('');
 }
 function playFav(i){tts(favourites[i].text,()=>{});closeFavPanel();}
 function delFav(i){favourites.splice(i,1);saveFavs();renderFavs();}
@@ -2368,7 +2374,7 @@ function playLandmark(p){
   bumpCount();visited.add(p.id);speaking=true;landmarkCount++;
   dotVisited(p.id);setPulse(p.id);setStatus('📖 '+p.title);
   showStory(p.title,'⏳ Loading story…',p.type);
-  document.getElementById('fav-btn').textContent=isFaved(p.id)?'❤️':'🤍';document.getElementById('skip-btn').disabled=true;
+  syncFavBtn(isFaved(p.id));document.getElementById('skip-btn').disabled=true;
   track('story_play',{title:p.title,type:p.type});
   var cached=loadStory(p.id);
   if(cached){finishPlay(p,cached);return;}
@@ -2440,7 +2446,7 @@ function playLandmarkOnDemand(p){
   if(!visited.has(p.id)){visited.add(p.id);landmarkCount++;bumpCount();dotVisited(p.id);}
   setPulse(p.id);speaking=true;setStatus('📖 '+p.title);
   showStory(p.title,'⏳ Loading story…',p.type);
-  document.getElementById('fav-btn').textContent=isFaved(p.id)?'❤️':'🤍';document.getElementById('skip-btn').disabled=true;
+  syncFavBtn(isFaved(p.id));document.getElementById('skip-btn').disabled=true;
   track('story_play',{title:p.title,type:p.type,mode:'tap'});
   var onDone=function(){
     speaking=false;document.querySelectorAll('.lm-dot,.nb-dot').forEach(d=>d.classList.remove('playing'));
@@ -2546,7 +2552,7 @@ function renderStoriesPanel(){
     var words=s.text?s.text.split(' ').length:0,mins=Math.max(1,Math.round(words/130));
     var preview=s.text?(s.text.slice(0,140)+(s.text.length>140?'…':'')):'Loading…';
     var isPlaying=currentLongStoryIdx===i&&longSpeaking;
-    return '<div class="story-card"><div class="story-card-header"><div class="story-card-icon">'+s.icon+'</div><div class="story-card-meta"><div class="story-card-title">'+(s.area||currentAreaName)+'</div><div class="story-card-type"><span class="story-type-pill '+s.pill+'">'+s.label+'</span></div></div><div class="story-card-duration">~'+mins+' min</div></div><div class="story-card-preview" id="scp-'+i+'">'+preview+'</div><div class="story-card-btns"><button class="sc-play'+(isPlaying?' playing':'')+'" onclick="toggleLongStory('+i+')">'+(isPlaying?'⏹ '+T('stop'):T('listen'))+'</button><button class="sc-expand" onclick="expandStoryCard('+i+')">'+T('read')+'</button><button class="sc-fav" onclick="favLongStory('+i+')">🤍</button></div></div>';
+    return '<div class="story-card"><div class="story-card-header"><div class="story-card-icon">'+s.icon+'</div><div class="story-card-meta"><div class="story-card-title">'+(s.area||currentAreaName)+'</div><div class="story-card-type"><span class="story-type-pill '+s.pill+'">'+s.label+'</span></div></div><div class="story-card-duration">~'+mins+' min</div></div><div class="story-card-preview" id="scp-'+i+'">'+preview+'</div><div class="story-card-btns"><button class="sc-play'+(isPlaying?' playing':'')+'" onclick="toggleLongStory('+i+')">'+(isPlaying?'⏹ '+T('stop'):T('listen'))+'</button><button class="sc-expand" onclick="expandStoryCard('+i+')">'+T('read')+'</button><button class="sc-fav" onclick="favLongStory('+i+')" aria-label="Save story to favourites">🤍</button></div></div>';
   }).join('');
 }
 function expandStoryCard(i){var el=document.getElementById('scp-'+i);if(!el||!longStories[i])return;el.textContent=longStories[i].text;el.classList.add('expanded');}
@@ -2585,7 +2591,7 @@ function setPulse(id){document.querySelectorAll('.lm-dot,.nb-dot').forEach(d=>d.
 function dotVisited(id){var el=document.getElementById('lm-'+id);if(el)el.classList.add('visited');}
 function setStatus(t){document.getElementById('status').textContent=t;}
 function toggleFromLoc(){
-  useCurrentLocFrom=!useCurrentLocFrom;var inp=document.getElementById('from-inp'),btn=document.getElementById('from-loc-btn');
+  useCurrentLocFrom=!useCurrentLocFrom;var inp=document.getElementById('from-inp'),btn=document.getElementById('from-loc-btn');btn.setAttribute('aria-pressed',useCurrentLocFrom?'true':'false');
   if(useCurrentLocFrom){inp.value='📍 My current location';inp.disabled=true;btn.classList.add('active');}
   else{inp.value='';inp.disabled=false;btn.classList.remove('active');}
 }
